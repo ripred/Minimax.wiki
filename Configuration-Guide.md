@@ -1,18 +1,18 @@
 # Configuration Guide
 
-Tweak compile‑time parameters to balance **strength ↔ memory**.
+Tune compile‑time parameters for your **2 KB RAM / 32 KB flash** microcontroller.
 
-| Macro / Template Arg | Purpose | Trade‑off |
-|---------------------|---------|-----------|
-| `MaxMoves` | Size of the `Move` scratch buffer. | ↑ RAM static |
-| `MaxDepth` | Tree search depth. | ↑ Flash, ↑ CPU |
-| `evaluate()` scale | Range of scores. | Too large wastes bits; too small causes collisions |
+| Parameter | Purpose | Trade‑off |
+|-----------|---------|-----------|
+| `MaxMoves` | Size of the `Move` scratch buffer | ↑ Static RAM |
+| `MaxDepth` | Search depth (ply) | ↑ Flash & CPU |
+| Heuristic scale | Range of `evaluate()` scores | Too wide wastes bits; too narrow causes ties |
 
 ## Heuristic Tips
-* Normalize scores around **0**; use symmetric ± values.  
-* Use **`int16_t`** on AVR when possible.
+* Keep scores symmetric around 0.  
+* Use `int16_t` for AVR.
 
-## Memory Saving Tricks
+## Memory‑Saving Tricks
 * Disable Serial debug prints (`#define MINIMAX_VERBOSE 0`).  
-* Store lookup tables in **PROGMEM**.  
-* Prefer bit‑packed boards (example: Checkers uses 4‑bit squares).
+* Store constant tables in **PROGMEM**.  
+* Represent boards with bit‑packed integers.
