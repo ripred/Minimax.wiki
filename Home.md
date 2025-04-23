@@ -1,6 +1,6 @@
 # 🧠 Minimax Wiki
 
-Welcome to the knowledge hub for **Minimax — an embedded‑friendly, single‑header minimax α–β search engine**.
+Welcome to the knowledge hub for **Minimax — an embedded‑friendly, single‑header α–β search engine**.
 
 ## 📑 Contents
 * [[Home]] ← you are here  
@@ -43,3 +43,5 @@ Open the serial monitor at **115200 baud** to play.
 GitHub Actions compiles every example for an Arduino Uno and reports flash/RAM deltas on pull requests.
 
 ---
+
+<sup>© 2025 by **Trent M. Wyatt**</sup>
